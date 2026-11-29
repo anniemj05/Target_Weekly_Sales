@@ -1,0 +1,308 @@
+
+import streamlit as st
+import pandas as pd
+import joblib
+import calendar
+from pathlib import Path
+
+# ==========================================
+# 1. PAGE CONFIGURATION
+# ==========================================
+
+st.set_page_config(
+    page_title="Weekly Sales Forecasting",
+    page_icon="📊",
+    layout="wide"
+)
+
+# Project folder
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_DIR = BASE_DIR / "Model"
+
+# ==========================================
+# 2. LOAD SAVED MODELS
+# ==========================================
+
+reg_model = joblib.load(
+    MODEL_DIR / "linear_regression_model.joblib"
+)
+
+clf_model = joblib.load(
+    MODEL_DIR / "logistic_regression_model.joblib"
+)
+
+reg_scaler = joblib.load(
+    MODEL_DIR / "reg_scaler.joblib"
+)
+
+clf_scaler = joblib.load(
+    MODEL_DIR / "clf_scaler.joblib"
+)
+
+train_median = joblib.load(
+    MODEL_DIR / "train_median.joblib"
+)
+
+# ==========================================
+# 3. LOAD HISTORICAL DATA
+# ==========================================
+
+historical_data = pd.read_csv(
+    BASE_DIR / "Walmart.csv"
+)
+
+historical_data["Date"] = pd.to_datetime(
+    historical_data["Date"],
+    errors="coerce"
+)
+
+# Select Store 1
+historical_data = historical_data[
+    historical_data["Store"] == 1
+].copy()
+
+# Remove rows with missing dates or sales
+historical_data = historical_data.dropna(
+    subset=["Date", "Weekly_Sales"]
+)
+
+# Sort records by date
+historical_data = historical_data.sort_values(
+    "Date"
+)
+
+# ==========================================
+# 4. DASHBOARD HEADING
+# ==========================================
+
+st.title("📊 Weekly Sales Forecasting")
+
+st.write(
+    "A machine learning application for forecasting "
+    "weekly retail sales and identifying potential "
+    "high-demand weeks."
+)
+
+st.caption("Walmart Dataset | Pilot Store: Store 1")
+
+st.divider()
+
+# ==========================================
+# 5. INPUT FORM
+# ==========================================
+
+st.header("Enter Store Information")
+
+st.write(
+    "Enter the information for the week you want to forecast."
+)
+
+with st.form("sales_prediction_form"):
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        holiday = st.selectbox(
+            "Is this a holiday week?",
+            ["No", "Yes"]
+        )
+
+        temperature = st.number_input(
+            "Temperature (°F)",
+            value=65.0,
+            step=1.0
+        )
+
+        fuel_price = st.number_input(
+            "Fuel Price ($)",
+            value=2.80,
+            step=0.01
+        )
+
+        cpi = st.number_input(
+            "Consumer Price Index (CPI)",
+            value=211.5,
+            step=0.1
+        )
+
+    with col2:
+
+        unemployment = st.number_input(
+            "Unemployment Rate (%)",
+            value=7.5,
+            step=0.1
+        )
+
+        month = st.selectbox(
+            "Select Month",
+            options=list(range(1, 13)),
+            format_func=lambda x: calendar.month_name[x]
+        )
+
+        sales_lag_1 = st.number_input(
+            "Previous Week's Sales ($)",
+            min_value=0.0,
+            value=1600000.0,
+            step=10000.0
+        )
+
+    predict_button = st.form_submit_button(
+        "Predict Weekly Sales",
+        use_container_width=True
+    )
+
+# ==========================================
+# 6. GENERATE PREDICTIONS
+# ==========================================
+
+if predict_button:
+
+    # Arrange input features in training order
+    input_data = pd.DataFrame([{
+        "Holiday_Flag": 1 if holiday == "Yes" else 0,
+        "Temperature": temperature,
+        "Fuel_Price": fuel_price,
+        "CPI": cpi,
+        "Unemployment": unemployment,
+        "Month": month,
+        "sales_lag_1": sales_lag_1
+    }])
+
+    # Scale input for each model
+    reg_input = reg_scaler.transform(input_data)
+    clf_input = clf_scaler.transform(input_data)
+
+    # Predict weekly sales
+    sales_prediction = reg_model.predict(
+        reg_input
+    )[0]
+
+    # Predict demand category
+    demand_prediction = clf_model.predict(
+        clf_input
+    )[0]
+
+    # ======================================
+    # 7. DISPLAY PREDICTION RESULTS
+    # ======================================
+
+    st.divider()
+    st.header("Forecast Results")
+
+    result_col1, result_col2 = st.columns(2)
+
+    with result_col1:
+
+        st.metric(
+            label="Predicted Weekly Sales",
+            value=f"${sales_prediction:,.2f}"
+        )
+
+    with result_col2:
+
+        if demand_prediction == 1:
+
+            st.success("High Demand Expected")
+
+        else:
+
+            st.info("Low Demand Expected")
+
+    st.caption(
+        f"Classification threshold: "
+        f"${train_median:,.2f} "
+        "(training median)"
+    )
+
+    st.caption(
+        "The sales forecast and demand category are "
+        "generated by two separate machine learning models."
+    )
+
+# ==========================================
+# 8. HISTORICAL SALES STATISTICS
+# ==========================================
+
+st.divider()
+st.header("Historical Sales Performance")
+
+st.write(
+    "Historical weekly sales information for Store 1."
+)
+
+average_sales = historical_data["Weekly_Sales"].mean()
+
+highest_sales = historical_data["Weekly_Sales"].max()
+
+lowest_sales = historical_data["Weekly_Sales"].min()
+
+metric1, metric2, metric3 = st.columns(3)
+
+metric1.metric(
+    "Average Weekly Sales",
+    f"${average_sales:,.2f}"
+)
+
+metric2.metric(
+    "Highest Weekly Sales",
+    f"${highest_sales:,.2f}"
+)
+
+metric3.metric(
+    "Lowest Weekly Sales",
+    f"${lowest_sales:,.2f}"
+)
+
+# ==========================================
+# 9. HISTORICAL SALES CHART
+# ==========================================
+
+st.subheader("Weekly Sales Trend")
+
+chart_data = historical_data.set_index("Date")[
+    ["Weekly_Sales"]
+]
+
+st.line_chart(
+    chart_data,
+    y="Weekly_Sales",
+    y_label="Weekly Sales ($)",
+    x_label="Date"
+)
+
+# ==========================================
+# 10. PROJECT INFORMATION
+# ==========================================
+
+st.divider()
+
+with st.expander("About this project"):
+
+    st.write(
+        """
+        This project uses historical Walmart sales data
+        to explore weekly sales forecasting and demand
+        classification.
+
+        Machine learning algorithms:
+
+        - Linear Regression: predicts weekly sales.
+        - Logistic Regression: classifies demand as
+          high or low.
+
+        The application focuses on Store 1 as a pilot
+        store.
+        """
+    )
+
+    st.write(
+        "High demand is defined using the median "
+        "weekly sales value from the training data."
+    )
+
+st.caption(
+    "Academic project | Weekly Sales Forecasting "
+    "for Retail Store Operations"
+)
+
