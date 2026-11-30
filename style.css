@@ -1,0 +1,432 @@
+
+/* ==========================================
+   WEEKLY SALES FORECASTING
+   Nude Pink | Coral | Turquoise
+   ========================================== */
+
+/* COLOUR PALETTE */
+:root {
+    --nude: #F5E6E3;
+    --cream: #FFFAF7;
+    --coral: #E8897C;
+    --coral-dark: #D87870;
+    --turquoise: #36B8B2;
+    --turquoise-dark: #218F8B;
+    --turquoise-light: #D5F0ED;
+    --text: #373333;
+    --muted: #827572;
+}
+
+/* ==========================================
+   1. PAGE BACKGROUND
+   ========================================== */
+
+.stApp {
+    background: var(--nude);
+    color: var(--text);
+}
+
+.block-container {
+    max-width: 1350px;
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+}
+
+/* ==========================================
+   2. HEADER
+   ========================================== */
+
+.dashboard-header {
+    background: linear-gradient(
+        115deg,
+        #FFF9F6 0%,
+        #FBEDEA 55%,
+        #D5F0ED 100%
+    );
+    border: 2px solid var(--turquoise);
+    border-left: 9px solid var(--turquoise);
+    border-radius: 18px;
+    padding: 30px 34px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 18px rgba(54, 184, 178, 0.10);
+}
+
+.header-tag {
+    display: inline-block;
+    color: var(--turquoise-dark);
+    background: var(--turquoise-light);
+    border: 1px solid var(--turquoise);
+    border-radius: 30px;
+    padding: 6px 13px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.dashboard-header h1 {
+    color: var(--coral-dark) !important;
+    font-size: 2.5rem !important;
+    font-weight: 750 !important;
+    letter-spacing: -1px;
+    margin: 0 0 8px 0;
+}
+
+.dashboard-header p {
+    color: var(--text);
+    font-size: 1rem;
+    margin: 0 0 16px 0;
+}
+
+.header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    color: var(--turquoise-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.meta-dot {
+    color: var(--coral);
+    font-size: 0.65rem;
+}
+
+/* ==========================================
+   3. SECTION HEADINGS
+   ========================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--text);
+    font-size: 1.35rem;
+    font-weight: 750;
+    margin: 4px 0 5px 0;
+}
+
+.section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--turquoise);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin: 0 0 14px 0;
+}
+
+.history-heading {
+    margin-top: 30px;
+}
+
+/* ==========================================
+   4. CONTAINERS / PANELS
+   ========================================== */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--cream);
+    border: 2px solid var(--turquoise) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 14px rgba(54, 184, 178, 0.08);
+    padding: 16px;
+}
+
+/* ==========================================
+   5. GENERAL TEXT
+   ========================================== */
+
+h1, h2, h3 {
+    color: var(--coral-dark);
+}
+
+p, label, li {
+    color: var(--text);
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--muted) !important;
+}
+
+/* ==========================================
+   6. INPUT FIELDS
+   ========================================== */
+
+.stNumberInput input,
+.stTextInput input {
+    background: #FFFFFF !important;
+    color: var(--text) !important;
+    border: 1.5px solid var(--turquoise) !important;
+    border-radius: 9px !important;
+}
+
+.stNumberInput input:focus,
+.stTextInput input:focus {
+    border: 2px solid var(--turquoise-dark) !important;
+    box-shadow: 0 0 0 3px var(--turquoise-light) !important;
+}
+
+/* SELECT BOXES */
+
+.stSelectbox div[data-baseweb="select"] > div {
+    background: #FFFFFF !important;
+    border: 1.5px solid var(--turquoise) !important;
+    border-radius: 9px !important;
+}
+
+.stSelectbox div[data-baseweb="select"] * {
+    color: var(--text) !important;
+}
+
+/* INPUT LABELS */
+
+.stNumberInput label,
+.stSelectbox label {
+    color: var(--text) !important;
+    font-weight: 650 !important;
+}
+
+/* ==========================================
+   7. FORECAST BUTTON
+   ========================================== */
+
+.stFormSubmitButton button {
+    background: var(--coral) !important;
+    color: #FFFFFF !important;
+    border: 2px solid var(--coral) !important;
+    border-radius: 10px !important;
+    min-height: 48px;
+    font-weight: 750 !important;
+    transition: all 0.2s ease;
+}
+
+.stFormSubmitButton button:hover {
+    background: var(--coral-dark) !important;
+    border-color: var(--coral-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(216, 120, 112, 0.25);
+}
+
+/* ==========================================
+   8. FORECAST RESULT PANEL
+   ========================================== */
+
+.result-label {
+    color: var(--turquoise-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin: 10px 0 8px 0;
+}
+
+.forecast-value {
+    color: var(--coral-dark);
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    margin-bottom: 18px;
+}
+
+.result-divider {
+    height: 2px;
+    background: var(--turquoise-light);
+    margin: 18px 0;
+}
+
+.demand-status {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border-radius: 11px;
+    padding: 15px 17px;
+    font-size: 1.05rem;
+    font-weight: 750;
+    margin: 10px 0 18px 0;
+}
+
+.high-demand {
+    color: #176E68;
+    background: #D5F0ED;
+    border: 2px solid var(--turquoise);
+}
+
+.low-demand {
+    color: #9B5149;
+    background: #FBE9E5;
+    border: 2px solid var(--coral);
+}
+
+.status-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--turquoise-dark);
+    flex-shrink: 0;
+}
+
+.low-demand .status-dot {
+    background: var(--coral-dark);
+}
+
+/* EMPTY RESULT STATE */
+
+.empty-result {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.empty-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--turquoise-light);
+    color: var(--turquoise-dark);
+    border: 2px solid var(--turquoise);
+    border-radius: 18px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.empty-result h3 {
+    color: var(--coral-dark);
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+}
+
+.empty-result p {
+    color: var(--muted);
+    max-width: 300px;
+    font-size: 0.9rem;
+}
+
+/* ==========================================
+   9. HISTORICAL METRIC CARDS
+   ========================================== */
+
+[data-testid="stMetric"] {
+    background: var(--cream);
+    border: 2px solid var(--turquoise) !important;
+    border-top: 5px solid var(--turquoise) !important;
+    border-radius: 14px;
+    padding: 18px 18px 14px 18px;
+    box-shadow: 0 4px 12px rgba(54, 184, 178, 0.08);
+    transition: all 0.2s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: var(--coral) !important;
+    border-top-color: var(--coral) !important;
+    transform: translateY(-3px);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted) !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--coral-dark) !important;
+    font-weight: 800 !important;
+    font-size: 1.5rem !important;
+}
+
+/* ==========================================
+   10. HISTORICAL CHART
+   ========================================== */
+
+[data-testid="stLineChart"] {
+    background: var(--cream);
+    border-radius: 12px;
+}
+
+/* ==========================================
+   11. EXPANDER
+   ========================================== */
+
+[data-testid="stExpander"] {
+    background: var(--cream);
+    border: 2px solid var(--turquoise);
+    border-radius: 12px;
+}
+
+[data-testid="stExpander"] summary {
+    color: var(--turquoise-dark) !important;
+    font-weight: 750;
+}
+
+/* ==========================================
+   12. DIVIDERS AND HEADER
+   ========================================== */
+
+hr {
+    border-color: var(--turquoise) !important;
+    opacity: 0.55;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* ==========================================
+   13. FOOTER
+   ========================================== */
+
+.dashboard-footer {
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid var(--turquoise);
+    padding-top: 18px;
+    margin-top: 30px;
+    font-size: 0.8rem;
+}
+
+/* ==========================================
+   14. GENERAL FOCUS
+   ========================================== */
+
+*:focus-visible {
+    outline: 2px solid var(--turquoise-dark) !important;
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   15. RESPONSIVE SPACING
+   ========================================== */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 1rem;
+    }
+
+    .dashboard-header {
+        padding: 22px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.8rem !important;
+    }
+
+    .forecast-value {
+        font-size: 2rem;
+    }
+}
